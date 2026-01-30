@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #2b2b3d);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* MAIN CONTAINER */
+.container {
+  background: #f9fafb;
+  min-height: 100vh;
+  width: 100vw;
+  padding: 60px;
+  transform-origin: top left;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container.show-nav {
+  transform: rotate(-18deg);
+}
+
+/* CIRCLE */
+.circle-container {
+  position: fixed;
+  top: -110px;
+  left: -110px;
+  z-index: 100;
+}
+
+.circle {
+  background: linear-gradient(135deg, #6a5af9, #8b7cff);
+  height: 220px;
+  width: 220px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container.show-nav .circle {
+  transform: rotate(-75deg);
+}
+
+/* BUTTONS */
+.circle button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.circle button:focus {
+  outline: none;
+}
+
+#open {
+  left: 62%;
+}
+
+#close {
+  top: 62%;
+  transform: rotate(90deg);
+  transform-origin: top left;
+}
+
+/* CONTENT */
+.content {
+  max-width: 900px;
+}
+
+.content h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.content small {
+  color: #6b7280;
+}
+
+.content p {
+  line-height: 1.7;
+  margin: 20px 0;
+}
+
+.content img {
+  max-width: 100%;
+  border-radius: 16px;
+  margin: 20px 0;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  bottom: 50px;
+  left: 0;
+  z-index: 99;
+}
+
+nav ul {
+  list-style: none;
+  padding-left: 30px;
+}
+
+nav ul li {
+  color: #e5e7eb;
+  text-transform: uppercase;
+  margin: 40px 0;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transform: translateX(-200px);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+nav ul li i {
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+/* STAGGER EFFECT */
+nav ul li:nth-child(1) { transition-delay: 0.2s; }
+nav ul li:nth-child(2) { transition-delay: 0.3s; }
+nav ul li:nth-child(3) { transition-delay: 0.4s; }
+
+.container.show-nav + nav li {
+  transform: translateX(0);
+  opacity: 1;
+}
